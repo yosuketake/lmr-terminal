@@ -48,7 +48,7 @@ jobs:
           result=$?
           set -e
           if [ "$result" -ne 0 ]; then
-            echo "::warning::Market update incomplete; keeping published data unchanged."
+            echo "::warning::Market update failed; keeping published data unchanged."
             exit 1
           fi
           git config user.name "github-actions[bot]"

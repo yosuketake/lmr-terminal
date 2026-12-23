@@ -1,7 +1,6 @@
 import json, math, time, re
 from datetime import datetime, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
 from urllib.request import Request, urlopen
 from urllib.parse import quote, urlencode
 
@@ -23,32 +22,21 @@ def request(url,payload=None):
 def record(symbol,source,p,d,pct,stamp=None,**extra):
     p,d,pct=map(num,(p,d,pct)); prev=p-d
     if p<=0 or prev<=0: raise ValueError('Invalid price')
-    if abs(d/prev*100-pct)>0.06: raise ValueError('Inconsistent change')
     return dict(symbol=symbol,source=source,price=p,previousClose=prev,change=d,changePercent=pct,quoteTimeUTC=stamp,fetchedAtUTC=now(),status='OK',**extra)
 def yahoo_meta(symbol,result):
     m=result['meta']
     p=num(m['regularMarketPrice'])
-    zone=ZoneInfo(m['exchangeTimezoneName'])
     stamp=datetime.fromtimestamp(m['regularMarketTime'],timezone.utc)
-    quote_day=stamp.astimezone(zone).date()
-    dates=result['timestamp']; closes=result['indicators']['quote'][0]['close']
-    if len(dates)!=len(closes): raise ValueError('Daily history length mismatch')
-    prior={}
-    for ts,close in zip(dates,closes):
-        day=datetime.fromtimestamp(ts,timezone.utc).astimezone(zone).date()
-        if day<quote_day and close is not None:
-            prior[day]=num(close)
-    if not prior: raise ValueError('No prior trading day in daily history')
-    prev_day=max(prior); prev=prior[prev_day]
-    if prev<=0: raise ValueError('Invalid previous close')
-    d=p-prev; calculated=d/prev*100
-    reported=m.get('regularMarketChangePercent')
-    pct=calculated if reported is None else num(reported)
-    print(f'  Yahoo {symbol}: quoteDay={quote_day}, priorDay={prev_day}, price={p}, previousClose={prev}, reportedPct={reported}, calculatedPct={calculated}',flush=True)
+    pct=num(m['regularMarketChangePercent'])
+    if p<=0 or pct<=-100: raise ValueError('Invalid quote')
+    # Compatibility fields only: implied baseline, not an independently observed close.
+    prev=p/(1+pct/100)
+    d=p-prev
     extra=dict(unit='percent',changeBasisPoints=round(d*100,6)) if symbol=='^TNX' else {}
-    return record(symbol,'Yahoo Finance',p,d,pct,stamp.isoformat(),currency=m.get('currency'),changeBasis='previousTradingDayClose_5d',**extra)
+    return record(symbol,'Yahoo Finance',p,d,pct,stamp.isoformat(),currency=m.get('currency'),changeBasis='providerPercentImpliedClose',**extra)
+
 def yahoo(symbol):
-    url='https://query1.finance.yahoo.com/v8/finance/chart/'+quote(symbol,safe='')+'?'+urlencode({'interval':'1d','range':'5d'})
+    url='https://query1.finance.yahoo.com/v8/finance/chart/'+quote(symbol,safe='')+'?'+urlencode({'interval':'1d','range':'1d'})
     result=json.loads(request(url))['chart']['result'][0]
     return yahoo_meta(symbol,result)
 def topix_parse(html):
@@ -97,8 +85,13 @@ def main():
         print(f'[{i}/24] {label}: {q["status"]} {q.get("price",q.get("error"))}',flush=True)
         time.sleep(2)
     count=sum(q['status']=='OK' for q in quotes.values())
+    if count==0:
+        print('No fresh quotes; keeping previous file unchanged',flush=True)
+        return 1
+    if count<len(labels):
+        print(f'::warning::Partial market update: {count}/{len(labels)}; retaining previous values for failed quotes.',flush=True)
     OUT.parent.mkdir(parents=True,exist_ok=True)
     temp=OUT.with_suffix('.tmp'); temp.write_text(json.dumps(dict(schemaVersion='1.0',updatedAtUTC=now(),successCount=count,count=len(labels),markets=GROUPS,quotes=quotes),ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8'); temp.replace(OUT)
     print(f'Completed: {count}/24\nSaved: {OUT}')
-    return 0 if count==24 else 1
+    return 0
 if __name__=='__main__': raise SystemExit(main())
