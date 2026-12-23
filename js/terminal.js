@@ -2,7 +2,8 @@
 const $=id=>document.getElementById(id), statuses=[['環境確認','MARKET CHECK','#829cff'],['優先投資','PRIORITY','#44b8ff'],['投資検討','INVESTMENT','#a0e3f1'],['保有継続','STANDBY','#a6c2a3'],['購入制限','RESTRICTED','#ffb43c'],['資産転換','ROTATION','#ff5543']], sectors=['ハイテク','ヘルスケア','金融','生活必需品','一般消費財','住宅','資本財・産業'];
 let stocks=[], historyData=null;
 const statusNames=['市場環境確認','優先投資候補','積極的な投資検討','中立・保有継続','新規購入禁止・保有再評価','ローテーション対象','対象外'];
-statuses.push(['対象外','EXCLUDED','#999999']);
+statuses.push(['対象外','EXCLUDED','#999999'],['判定不明','UNKNOWN','#999999']);
+function statusIndex(status){if(status==='ローテーション優先対象')return 5;const i=statusNames.indexOf(status);return i<0?7:i;}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(v,pct=false)=>Number.isFinite(v)?(pct?(v*100).toFixed(1)+'%':v.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2})):'—';
 async function loadData(){
@@ -10,7 +11,7 @@ async function loadData(){
  const [latest,hist]=await Promise.all([read('latest'),read('history')]);
  if(latest.schemaVersion!=='1.0'||hist.schemaVersion!=='1.0'||!Array.isArray(latest.stocks)||latest.count!==latest.stocks.length||latest.dataDate!==hist.dataDate)throw Error('JSON schema/date mismatch');
  const seen=new Set();sectors.length=0;
- stocks=latest.stocks.map(r=>{const i=statusNames.indexOf(r.status);if(i<0||!r.code||seen.has(r.code))throw Error('Invalid stock: '+r.code);seen.add(r.code);if(!sectors.includes(r.sector))sectors.push(r.sector);return [r.code,sectors.indexOf(r.sector),i,Number.isFinite(r.expectedReturn)?r.expectedReturn*100:null,r]});
+ stocks=latest.stocks.map(r=>{const i=statusIndex(r.status);if(i===7)console.warn('Unknown stock status:',r.code,r.status);if(!r.code||seen.has(r.code))throw Error('Invalid stock: '+r.code);seen.add(r.code);if(!sectors.includes(r.sector))sectors.push(r.sector);return [r.code,sectors.indexOf(r.sector),i,Number.isFinite(r.expectedReturn)?r.expectedReturn*100:null,r]});
  for(const k of ['drawdown','expectedReturn','targetPrice','currentEPS','nextEPS']){const q=hist.series?.[k];if(!Array.isArray(q?.labels)||stocks.some(r=>!Array.isArray(q.values?.[r[0]])||q.values[r[0]].length!==q.labels.length))throw Error('Invalid history: '+k)}
  historyData=hist;$('dataDate').textContent=latest.dataDate;sectorOptions();
 }
