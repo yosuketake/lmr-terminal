@@ -73,6 +73,7 @@ def main():
                 q=us10y() if label=='US10Y' else topix() if label=='TOPIX' else tradingview(TV[label]) if label in TV else yahoo(YAHOO[label]); break
             except Exception as e:
                 error=str(e)
+                print(f"  {label} attempt {attempt+1}/3: {type(e).__name__}: {e}", flush=True)
                 if attempt<2: time.sleep(3)
         else:
             q=dict(old.get(label,{})); q.update(status='STALE' if 'price' in q else 'ERROR',error=error,lastAttemptUTC=now())
