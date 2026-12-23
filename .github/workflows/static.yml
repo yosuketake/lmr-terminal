@@ -13,9 +13,15 @@ on:
         description: Update market data before deployment
         type: boolean
         default: true
-  # Update market data every 30 minutes (UTC).
+      update_charts:
+        description: Update stock charts before deployment
+        type: boolean
+        default: false
+  # Market data every 30 minutes; charts at 01:07, 07:07, 13:07, 19:07 JST.
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "37 * * * *"
+    - cron: "7 0-3,5-9,11-15,17-21,23 * * *"
+    - cron: "7 4,10,16,22 * * *"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -39,23 +45,39 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Update market data
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.update_markets)
+        with:
+          ref: main
+      - name: Update data
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.update_markets || inputs.update_charts))
         shell: bash
+        env:
+          UPDATE_MARKETS: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.update_markets) }}
+          UPDATE_CHARTS: ${{ (github.event_name == 'schedule' && github.event.schedule == '7 4,10,16,22 * * *') || (github.event_name == 'workflow_dispatch' && inputs.update_charts) }}
         run: |
-          set +e
-          python3 scripts/update_markets.py
-          result=$?
-          set -e
-          if [ "$result" -ne 0 ]; then
-            echo "::warning::Market update failed; keeping published data unchanged."
+          success=0
+          if [ "$UPDATE_MARKETS" = "true" ]; then
+            if python3 scripts/update_markets.py; then
+              git add -- data/markets.json
+              success=1
+            else
+              echo "::warning::Market update failed."
+            fi
+          fi
+          if [ "$UPDATE_CHARTS" = "true" ]; then
+            if python3 scripts/update_charts.py; then
+              git add -- data/charts/
+              success=1
+            else
+              echo "::warning::Chart update failed."
+            fi
+          fi
+          if [ "$success" -eq 0 ]; then
             exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data/markets.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update market data"
+            git commit -m "Update LMR market and chart data"
             git push origin HEAD:main
           fi
       - name: Setup Pages
