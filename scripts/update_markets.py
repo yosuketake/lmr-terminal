@@ -28,6 +28,9 @@ def yahoo_meta(symbol,m):
     p=num(m['regularMarketPrice']); prev=num(m['chartPreviousClose']); d=p-prev
     pct=m.get('regularMarketChangePercent')
     if pct is None: pct=d/prev*100
+    calculated = d / prev * 100
+    if abs(calculated - num(pct)) > 0.06:
+        print(f"  Yahoo diagnostic {symbol}: price={p}, chartPreviousClose={prev}, reportedPct={pct}, calculatedPct={calculated}, metadata={json.dumps({k: m.get(k) for k in ('previousClose', 'regularMarketPreviousClose', 'regularMarketChange', 'regularMarketTime', 'exchangeTimezoneName', 'dataGranularity', 'range')}, ensure_ascii=False)}", flush=True)
     stamp=datetime.fromtimestamp(m['regularMarketTime'],timezone.utc).isoformat()
     extra = dict(unit='percent', changeBasisPoints=round(d*100, 6)) if symbol=='^TNX' else {}
     return record(symbol,'Yahoo Finance',p,d,pct,stamp,currency=m.get('currency'),changeBasis='chartPreviousClose_1d',**extra)
