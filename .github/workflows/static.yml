@@ -13,9 +13,9 @@ on:
         description: Update market data before deployment
         type: boolean
         default: true
-  # Enable schedule after manual test.
-  # schedule:
-  #   - cron: "7,37 * * * *"
+  # Update market data every 30 minutes (UTC).
+  schedule:
+    - cron: "7,37 * * * *"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
