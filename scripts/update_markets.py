@@ -1,6 +1,7 @@
 import json, math, time, re
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from urllib.request import Request, urlopen
 from urllib.parse import quote, urlencode
 
@@ -24,20 +25,32 @@ def record(symbol,source,p,d,pct,stamp=None,**extra):
     if p<=0 or prev<=0: raise ValueError('Invalid price')
     if abs(d/prev*100-pct)>0.06: raise ValueError('Inconsistent change')
     return dict(symbol=symbol,source=source,price=p,previousClose=prev,change=d,changePercent=pct,quoteTimeUTC=stamp,fetchedAtUTC=now(),status='OK',**extra)
-def yahoo_meta(symbol,m):
-    p=num(m['regularMarketPrice']); prev=num(m['chartPreviousClose']); d=p-prev
-    pct=m.get('regularMarketChangePercent')
-    if pct is None: pct=d/prev*100
-    calculated = d / prev * 100
-    if abs(calculated - num(pct)) > 0.06:
-        print(f"  Yahoo diagnostic {symbol}: price={p}, chartPreviousClose={prev}, reportedPct={pct}, calculatedPct={calculated}, metadata={json.dumps({k: m.get(k) for k in ('previousClose', 'regularMarketPreviousClose', 'regularMarketChange', 'regularMarketTime', 'exchangeTimezoneName', 'dataGranularity', 'range')}, ensure_ascii=False)}", flush=True)
-    stamp=datetime.fromtimestamp(m['regularMarketTime'],timezone.utc).isoformat()
-    extra = dict(unit='percent', changeBasisPoints=round(d*100, 6)) if symbol=='^TNX' else {}
-    return record(symbol,'Yahoo Finance',p,d,pct,stamp,currency=m.get('currency'),changeBasis='chartPreviousClose_1d',**extra)
+def yahoo_meta(symbol,result):
+    m=result['meta']
+    p=num(m['regularMarketPrice'])
+    zone=ZoneInfo(m['exchangeTimezoneName'])
+    stamp=datetime.fromtimestamp(m['regularMarketTime'],timezone.utc)
+    quote_day=stamp.astimezone(zone).date()
+    dates=result['timestamp']; closes=result['indicators']['quote'][0]['close']
+    if len(dates)!=len(closes): raise ValueError('Daily history length mismatch')
+    prior={}
+    for ts,close in zip(dates,closes):
+        day=datetime.fromtimestamp(ts,timezone.utc).astimezone(zone).date()
+        if day<quote_day and close is not None:
+            prior[day]=num(close)
+    if not prior: raise ValueError('No prior trading day in daily history')
+    prev_day=max(prior); prev=prior[prev_day]
+    if prev<=0: raise ValueError('Invalid previous close')
+    d=p-prev; calculated=d/prev*100
+    reported=m.get('regularMarketChangePercent')
+    pct=calculated if reported is None else num(reported)
+    print(f'  Yahoo {symbol}: quoteDay={quote_day}, priorDay={prev_day}, price={p}, previousClose={prev}, reportedPct={reported}, calculatedPct={calculated}',flush=True)
+    extra=dict(unit='percent',changeBasisPoints=round(d*100,6)) if symbol=='^TNX' else {}
+    return record(symbol,'Yahoo Finance',p,d,pct,stamp.isoformat(),currency=m.get('currency'),changeBasis='previousTradingDayClose_5d',**extra)
 def yahoo(symbol):
-    url='https://query1.finance.yahoo.com/v8/finance/chart/'+quote(symbol,safe='')+'?'+urlencode({'interval':'1d','range':'1d'})
-    m=json.loads(request(url))['chart']['result'][0]['meta']
-    return yahoo_meta(symbol,m)
+    url='https://query1.finance.yahoo.com/v8/finance/chart/'+quote(symbol,safe='')+'?'+urlencode({'interval':'1d','range':'5d'})
+    result=json.loads(request(url))['chart']['result'][0]
+    return yahoo_meta(symbol,result)
 def topix_parse(html):
     # Next.js flight payload is a JSON-escaped string; decode before matching.
     for match in re.finditer(r'self\.__next_f\.push\((\[1,.*?\])\)\s*;?\s*</script>',html,re.S):
