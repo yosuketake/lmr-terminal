@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtUTC": "2026-12-26T15:11:49.201130+00:00",
+  "updatedAtUTC": "2026-12-26T18:00:39.491544+00:00",
   "successCount": 24,
   "count": 24,
   "markets": {
@@ -49,7 +49,7 @@
       "change": 138.48916349741557,
       "changePercent": 0.497,
       "quoteTimeUTC": "2026-12-24T19:15:59+00:00",
-      "fetchedAtUTC": "2026-12-26T15:10:56.701637+00:00",
+      "fetchedAtUTC": "2026-12-26T17:59:48.045228+00:00",
       "status": "OK",
       "currency": "USD",
       "changeBasis": "providerPercentImpliedClose"
@@ -62,7 +62,7 @@
       "change": 52.460915192977154,
       "changePercent": 0.711,
       "quoteTimeUTC": "2026-12-24T18:41:06+00:00",
-      "fetchedAtUTC": "2026-12-26T15:10:58.855720+00:00",
+      "fetchedAtUTC": "2026-12-26T17:59:50.094111+00:00",
       "status": "OK",
       "currency": "USD",
       "changeBasis": "providerPercentImpliedClose"
@@ -75,7 +75,7 @@
       "change": 0.0,
       "changePercent": 0.0,
       "quoteTimeUTC": "2026-12-24T19:59:54+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:00.989360+00:00",
+      "fetchedAtUTC": "2026-12-26T17:59:52.233715+00:00",
       "status": "OK",
       "currency": "USD",
       "changeBasis": "providerPercentImpliedClose",
@@ -90,7 +90,7 @@
       "change": 0.0,
       "changePercent": 0.0,
       "quoteTimeUTC": "2026-12-24T18:15:00+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:03.071053+00:00",
+      "fetchedAtUTC": "2026-12-26T17:59:54.307462+00:00",
       "status": "OK",
       "currency": "USD",
       "changeBasis": "providerPercentImpliedClose"
@@ -103,7 +103,7 @@
       "change": -0.15401827137608848,
       "changePercent": -0.0951,
       "quoteTimeUTC": "2026-12-25T08:19:42+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:05.226661+00:00",
+      "fetchedAtUTC": "2026-12-26T17:59:56.384516+00:00",
       "status": "OK",
       "currency": "JPY",
       "changeBasis": "providerPercentImpliedClose"
@@ -116,7 +116,7 @@
       "change": 84.1386893639692,
       "changePercent": 1.363,
       "quoteTimeUTC": "2026-12-24T17:00:00+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:07.376727+00:00",
+      "fetchedAtUTC": "2026-12-26T17:59:58.449908+00:00",
       "status": "OK",
       "currency": null,
       "changeBasis": "providerPercentImpliedClose"
@@ -129,7 +129,7 @@
       "change": 365.7521368701309,
       "changePercent": 1.41,
       "quoteTimeUTC": "2026-12-23T17:00:00+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:09.497432+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:00.471945+00:00",
       "status": "OK",
       "currency": "EUR",
       "changeBasis": "providerPercentImpliedClose"
@@ -142,7 +142,7 @@
       "change": 30.54088552054236,
       "changePercent": 0.28,
       "quoteTimeUTC": "2026-12-24T16:28:01+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:11.656740+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:02.536790+00:00",
       "status": "OK",
       "currency": "GBP",
       "changeBasis": "providerPercentImpliedClose"
@@ -155,7 +155,7 @@
       "change": -0.3329346332998284,
       "changePercent": -0.1923,
       "quoteTimeUTC": "2026-12-25T21:55:03+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:13.813800+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:04.606490+00:00",
       "status": "OK",
       "currency": "JPY",
       "changeBasis": "providerPercentImpliedClose"
@@ -167,8 +167,8 @@
       "previousClose": 1.0699420647962672,
       "change": 0.0004579352037328288,
       "changePercent": 0.0428,
-      "quoteTimeUTC": "2026-12-25T22:29:10+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:15.950514+00:00",
+      "quoteTimeUTC": "2026-12-25T22:29:44+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:06.652467+00:00",
       "status": "OK",
       "currency": "USD",
       "changeBasis": "providerPercentImpliedClose"
@@ -181,7 +181,7 @@
       "change": -370.36009457786713,
       "changePercent": -0.611,
       "quoteTimeUTC": "2026-12-25T06:45:03+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:18.086892+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:08.733239+00:00",
       "status": "OK",
       "currency": "JPY",
       "changeBasis": "providerPercentImpliedClose"
@@ -194,7 +194,7 @@
       "change": -14.37,
       "changePercent": -0.37,
       "quoteTimeUTC": null,
-      "fetchedAtUTC": "2026-12-26T15:11:21.523295+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:12.518499+00:00",
       "status": "OK",
       "quoteLocalTime": "15:30",
       "quoteTimezone": "Asia/Tokyo",
@@ -208,7 +208,7 @@
       "change": -8.980000000000018,
       "changePercent": -1.2916960342917994,
       "quoteTimeUTC": null,
-      "fetchedAtUTC": "2026-12-26T15:11:23.660370+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:14.624750+00:00",
       "status": "OK",
       "currency": null
     },
@@ -220,7 +220,7 @@
       "change": -0.01100000000000012,
       "changePercent": -0.4024881083058954,
       "quoteTimeUTC": null,
-      "fetchedAtUTC": "2026-12-26T15:11:25.765412+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:16.721308+00:00",
       "status": "OK",
       "currency": null,
       "unit": "percent",
@@ -234,7 +234,7 @@
       "change": -25.981962477965226,
       "changePercent": -0.725,
       "quoteTimeUTC": "2026-12-25T07:00:19+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:27.906945+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:18.790230+00:00",
       "status": "OK",
       "currency": "CNY",
       "changeBasis": "providerPercentImpliedClose"
@@ -247,7 +247,7 @@
       "change": -26.653771855395007,
       "changePercent": -0.6783,
       "quoteTimeUTC": "2026-12-25T07:00:29+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:30.054811+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:20.859144+00:00",
       "status": "OK",
       "currency": "CNY",
       "changeBasis": "providerPercentImpliedClose"
@@ -260,7 +260,7 @@
       "change": -167.96258990619572,
       "changePercent": -1.603,
       "quoteTimeUTC": "2026-12-25T08:29:37+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:32.191874+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:22.960183+00:00",
       "status": "OK",
       "currency": "CNY",
       "changeBasis": "providerPercentImpliedClose"
@@ -268,12 +268,12 @@
     "USD/CNY": {
       "symbol": "CNY=X",
       "source": "Yahoo Finance",
-      "price": 6.6803,
-      "previousClose": 6.669302320473539,
-      "change": 0.01099767952646058,
-      "changePercent": 0.1649,
-      "quoteTimeUTC": "2026-12-26T04:31:18+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:34.350021+00:00",
+      "price": 6.6713,
+      "previousClose": 6.669299210236929,
+      "change": 0.0020007897630707205,
+      "changePercent": 0.03,
+      "quoteTimeUTC": "2026-12-26T16:04:21+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:25.036383+00:00",
       "status": "OK",
       "currency": "CNY",
       "changeBasis": "providerPercentImpliedClose"
@@ -281,12 +281,12 @@
     "CNY/JPY": {
       "symbol": "CNYJPY=X",
       "source": "Yahoo Finance",
-      "price": 24.201,
-      "previousClose": 24.208988966358902,
-      "change": -0.00798896635890145,
-      "changePercent": -0.033,
-      "quoteTimeUTC": "2026-12-25T08:48:11+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:36.492742+00:00",
+      "price": 24.192,
+      "previousClose": 24.20899471428943,
+      "change": -0.016994714289431556,
+      "changePercent": -0.0702,
+      "quoteTimeUTC": "2026-12-25T22:00:44+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:27.101145+00:00",
       "status": "OK",
       "currency": "JPY",
       "changeBasis": "providerPercentImpliedClose"
@@ -299,7 +299,7 @@
       "change": 103.93000796336855,
       "changePercent": 0.46,
       "quoteTimeUTC": "2026-12-24T04:09:14+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:38.611403+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:29.190579+00:00",
       "status": "OK",
       "currency": "HKD",
       "changeBasis": "providerPercentImpliedClose"
@@ -312,7 +312,7 @@
       "change": 29.20761350222665,
       "changePercent": 0.813,
       "quoteTimeUTC": "2026-12-24T04:09:14+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:40.754883+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:31.252692+00:00",
       "status": "OK",
       "currency": null,
       "changeBasis": "providerPercentImpliedClose"
@@ -325,7 +325,7 @@
       "change": 42.692610537622386,
       "changePercent": 0.554,
       "quoteTimeUTC": "2026-12-24T04:09:14+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:42.898538+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:33.324128+00:00",
       "status": "OK",
       "currency": "HKD",
       "changeBasis": "providerPercentImpliedClose"
@@ -338,7 +338,7 @@
       "change": 0.00039970231518182686,
       "changePercent": 0.0051,
       "quoteTimeUTC": "2026-12-26T05:20:23+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:45.053314+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:35.423922+00:00",
       "status": "OK",
       "currency": "HKD",
       "changeBasis": "providerPercentImpliedClose"
@@ -346,12 +346,12 @@
     "HKD/JPY": {
       "symbol": "HKDJPY=X",
       "source": "Yahoo Finance",
-      "price": 20.6552,
-      "previousClose": 20.664499024561053,
-      "change": -0.00929902456105225,
-      "changePercent": -0.045,
-      "quoteTimeUTC": "2026-12-25T22:27:10+00:00",
-      "fetchedAtUTC": "2026-12-26T15:11:47.200814+00:00",
+      "price": 20.6543,
+      "previousClose": 20.66450826708394,
+      "change": -0.010208267083939404,
+      "changePercent": -0.0494,
+      "quoteTimeUTC": "2026-12-25T22:28:44+00:00",
+      "fetchedAtUTC": "2026-12-26T18:00:37.491303+00:00",
       "status": "OK",
       "currency": "JPY",
       "changeBasis": "providerPercentImpliedClose"
